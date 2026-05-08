@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nơi Giấc Mơ Quay Lại</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="game-panel" aria-label="Nơi Giấc Mơ Quay Lại game">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">Pixel Narrative</p>
+          <h1 id="gameTitle">Nơi Giấc Mơ Quay Lại</h1>
+        </div>
+        <div class="status">
+          <span id="sceneLabel" class="scene-label">
+            <span class="scene-icon">🏙️</span>
+            <span class="scene-text">Thành phố</span>
+          </span>
+          <span id="memoryCount" class="memory-counter">
+            <span class="counter-icon">💫</span>
+            <span class="counter-text">Ký ức 0/10</span>
+          </span>
+          <span id="willCount" class="will-counter">
+            <span class="counter-icon">🔥</span>
+            <span class="counter-text">Ý chí 100%</span>
+          </span>
+          <span id="echoCount" class="echo-counter" title="Số Echo đã cứu">
+            <span class="counter-icon">👁️</span>
+            <span class="counter-text">Echo 0/7</span>
+          </span>
+          <span id="fragmentCount" class="fragment-counter" title="Memory Fragments">
+            <span class="counter-icon">⚡</span>
+            <span class="counter-text">Fragment 0/21</span>
+          </span>
+        </div>
+        <div class="audio-controls" id="audioControls">
+          <button class="mode-btn" id="difficultyBtn" title="Đổi độ khó">THƯỜNG</button>
+          <button class="audio-btn" id="toggleSound" title="Bật/Tắt âm thanh">🔊</button>
+        </div>
+      </div>
+
+      <div class="screen-wrap">
+        <canvas id="game" width="960" height="540"></canvas>
+        <div id="overlay" class="overlay hidden">
+          <div class="ending-box">
+            <p class="eyebrow">Nơi Giấc Mơ Quay Lại</p>
+            <h2 id="endingTitle">Một ánh đèn nhỏ</h2>
+            <p id="endingText"></p>
+            <div id="finalChoiceBox" class="final-choice hidden">
+              <button id="stayBtn" type="button" class="choice-btn stay">STAY IN ELYSIUM</button>
+              <button id="returnBtn" type="button" class="choice-btn return">RETURN TO REALITY</button>
+            </div>
+            <button id="restartBtn" type="button">Chơi lại</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="touch-controls" aria-label="Touch controls">
+        <div class="dpad">
+          <button class="touch-btn ghost" type="button" aria-hidden="true"></button>
+          <button class="touch-btn" type="button" data-key="arrowup">↑</button>
+          <button class="touch-btn ghost" type="button" aria-hidden="true"></button>
+          <button class="touch-btn" type="button" data-key="arrowleft">←</button>
+          <button class="touch-btn" type="button" data-key="arrowdown">↓</button>
+          <button class="touch-btn" type="button" data-key="arrowright">→</button>
+        </div>
+        <button class="action-btn action-f" type="button" data-action="calm" aria-label="F - Bình tâm">F</button>
+        <button class="action-btn action-e" type="button" data-action="interact" aria-label="E - Tương tác">E</button>
+        <p class="touch-hint">Gợi ý: <b>E</b> tương tác, giữ <b>F</b> để bình tâm.</p>
+      </div>
+
+      <div class="dialogue" id="dialogue">
+        <div class="dialogue-container">
+          <div class="dialogue-speaker" id="dialogueSpeaker"></div>
+          <div class="dialogue-text-wrapper">
+            <p id="dialogueText" class="dialogue-text typewriter">PC: WASD/E/F. Mobile: dùng cụm phím điều hướng để di chuyển và nút phải để thao tác.</p>
+            <div class="dialogue-indicator" id="dialogueIndicator"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls" aria-label="Game controls">
+        <span>WASD / Phím mũi tên: Di chuyển</span>
+        <span>E / Space: Tương tác</span>
+        <span>F: Giữ bình tâm</span>
+        <span>Q: Echo Vision</span>
+        <span>Tay cầm: Left Stick / A / X</span>
+        <span>R: Chơi lại</span>
+        <span>M: Âm thanh</span>
+        <span>P / Esc: Tạm dừng</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Audio Elements -->
+  <audio id="bgm-roomPast" preload="metadata">
+    <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+  </audio>
+  <audio id="bgm-city" preload="metadata">
+    <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+  </audio>
+  <audio id="bgm-station" preload="metadata">
+    <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+  </audio>
+  <audio id="bgm-bridge" preload="metadata">
+    <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+  </audio>
+  <audio id="bgm-factory" preload="metadata">
+    <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+  </audio>
+  <audio id="bgm-rooftop" preload="metadata">
+    <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+  </audio>
+  <audio id="bgm-roomNow" preload="metadata">
+    <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+  </audio>
+
+  <!-- Sound Effects -->
+  <audio id="sfx-collect-memory" preload="auto">
+    <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+  </audio>
+  <audio id="sfx-collect-item" preload="auto">
+    <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+  </audio>
+  <audio id="sfx-hazard-hit" preload="auto">
+    <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+  </audio>
+  <audio id="sfx-transition" preload="auto">
+    <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+  </audio>
+  <audio id="sfx-ending" preload="auto">
+    <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+  </audio>
+
+  <script src="game.js"></script>
+</body>
+</html>
